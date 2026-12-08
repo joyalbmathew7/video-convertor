@@ -1,0 +1,120 @@
+
+/* Register.css — Soft Pink Theme */
+
+.register-container {
+  width: min(420px, 92%);
+  margin: 50px auto;
+  padding: 32px;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #ffffff, #fff0f7);
+  border: 1px solid #fbcfe8;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(219, 39, 119, 0.1);
+  color: #4a2440;
+  font-family: Arial, sans-serif;
+}
+
+.register-container h1 {
+  margin: 0 0 26px;
+  color: #db2777;
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -0.8px;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.register-container input {
+  width: 100%;
+  padding: 14px 15px;
+  box-sizing: border-box;
+  border: 1px solid #f3c4dc;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #4a2440;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.register-container input::placeholder {
+  color: #b18aa3;
+}
+
+.register-container input:focus {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+}
+
+.register-container button {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.register-container button:hover {
+  background: linear-gradient(135deg, #db2777, #be185d);
+  transform: translateY(-1px);
+}
+
+.register-container button:focus-visible {
+  outline: 3px solid #f9a8d4;
+  outline-offset: 3px;
+}
+
+.register-container button:active {
+  transform: translateY(0);
+}
+
+.register-container .register-secondary {
+  background: #ffffff;
+  color: #be185d;
+  border-color: #f9a8d4;
+  box-shadow: none;
+}
+
+.register-container .register-secondary:hover {
+  background: #fce7f3;
+}
+
+.register-container .register-guest {
+  background: #fff0f7;
+  color: #9d174d;
+  border-color: #fbcfe8;
+  box-shadow: none;
+}
+
+.register-container .register-guest:hover {
+  background: #fce7f3;
+}
+
+.register-divider {
+  height: 1px;
+  margin: 22px 0;
+  border: 0;
+  background: #fbcfe8;
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    margin: 24px auto;
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  .register-container h1 {
+    font-size: 28px;
+  }
+}

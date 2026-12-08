@@ -1,0 +1,174 @@
+
+/* Home.css — Soft Pink Theme */
+
+.home-container {
+  width: min(900px, 92%);
+  margin: 40px auto;
+  padding: 32px;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #fffaff, #fff0f7);
+  border: 1px solid #fbcfe8;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(219, 39, 119, 0.09);
+  color: #4a2440;
+  font-family: Arial, sans-serif;
+}
+
+/* Main heading */
+
+.home-container h1 {
+  margin: 0 0 12px;
+  color: #db2777;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.home-container > p {
+  margin-bottom: 28px;
+  color: #88647d;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Button layout */
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* Main buttons */
+
+.home-container button {
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.15);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.home-container button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #db2777, #be185d);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(219, 39, 119, 0.22);
+}
+
+.home-container button:focus-visible {
+  outline: 3px solid #f9a8d4;
+  outline-offset: 3px;
+}
+
+.home-container button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.home-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Delete button */
+
+.home-container button.danger-button {
+  background: #e11d48;
+}
+
+.home-container button.danger-button:hover:not(:disabled) {
+  background: #be123c;
+}
+
+/* Cancel button */
+
+.home-container button.secondary-button {
+  background: #ffffff;
+  color: #be185d;
+  border-color: #f9a8d4;
+  box-shadow: none;
+}
+
+.home-container button.secondary-button:hover:not(:disabled) {
+  background: #fce7f3;
+}
+
+/* Delete confirmation card */
+
+.delete-confirmation {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 12px 0;
+  padding: 20px;
+  border: 1px solid #f9a8d4;
+  border-radius: 14px;
+  background: #fff1f6;
+}
+
+.delete-confirmation p {
+  margin-top: 0;
+  color: #9d174d;
+  line-height: 1.7;
+}
+
+/* Error message */
+
+.home-container .delete-error {
+  width: 100%;
+  color: #be123c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Guest message */
+
+.home-container .guest-message {
+  color: #88647d;
+  line-height: 1.7;
+}
+
+/* Video converter section */
+
+.converter-section {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid #fbcfe8;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+  .home-container {
+    width: 94%;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .home-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .home-container button {
+    width: 100%;
+  }
+
+  .delete-confirmation {
+    padding: 15px;
+  }
+
+  .converter-section {
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+}

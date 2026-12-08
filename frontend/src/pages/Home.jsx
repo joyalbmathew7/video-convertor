@@ -1,23 +1,29 @@
 
-import VideoConverter from "./VideoConverter";
 import { useState } from "react";
+import VideoConverter from "./VideoConverter";
+import "./Home.css";
 
 function Home({ isLoggedIn, onLogout, onLogin, onDeleteAccount }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const handleDeleteAccount = async () => {
     setDeleteError("");
+    setIsDeleting(true);
 
     try {
       await onDeleteAccount();
+      setConfirmDelete(false);
     } catch (error) {
       setDeleteError(error.message || "Unable to delete account.");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
   return (
-    <div>
+    <div className="home-container">
       <h1>Video Converter</h1>
 
       <p>
@@ -25,56 +31,76 @@ function Home({ isLoggedIn, onLogout, onLogin, onDeleteAccount }) {
       </p>
 
       {isLoggedIn ? (
-        <div>
-          <button onClick={onLogout}>
+        <div className="home-actions">
+          <button type="button" onClick={onLogout}>
             Logout
           </button>
 
           {!confirmDelete ? (
             <button
               type="button"
-              onClick={() => setConfirmDelete(true)}
+              className="danger-button"
+              onClick={() => {
+                setDeleteError("");
+                setConfirmDelete(true);
+              }}
             >
               Delete Account
             </button>
           ) : (
-            <div>
-              <p>This permanently deletes your account. Continue?</p>
+            <div className="delete-confirmation">
+              <p>
+                This permanently deletes your account. Continue?
+              </p>
 
-              <button
-                type="button"
-                onClick={handleDeleteAccount}
-              >
-                Confirm Delete Account
-              </button>
+              <div className="home-actions">
+                <button
+                  type="button"
+                  className="danger-button"
+                  onClick={handleDeleteAccount}
+                  disabled={isDeleting}
+                >
+                  {isDeleting
+                    ? "Deleting..."
+                    : "Confirm Delete Account"}
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setConfirmDelete(false)}
-              >
-                Cancel
-              </button>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => {
+                    setConfirmDelete(false);
+                    setDeleteError("");
+                  }}
+                  disabled={isDeleting}
+                >
+                  Cancel
+                </button>
+              </div>
             </div>
           )}
 
-          {deleteError && <p>{deleteError}</p>}
+          {deleteError && (
+            <p className="delete-error" role="alert">
+              {deleteError}
+            </p>
+          )}
         </div>
       ) : (
-        <div>
-          <p>
+        <div className="home-actions">
+          <p className="guest-message">
             You are using the site as a guest.
           </p>
 
-          <button onClick={onLogin}>
+          <button type="button" onClick={onLogin}>
             Login
           </button>
         </div>
       )}
 
-      <br />
-      <br />
-
-      <VideoConverter isLoggedIn={isLoggedIn} />
+      <div className="converter-section">
+        <VideoConverter isLoggedIn={isLoggedIn} />
+      </div>
     </div>
   );
 }
